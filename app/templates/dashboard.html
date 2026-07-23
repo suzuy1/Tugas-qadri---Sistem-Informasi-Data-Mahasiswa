@@ -1,0 +1,17 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="p-4 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-2">
+        <h1 class="display-5 fw-bold">Selamat Datang, {{ current_user.username }}!</h1>
+        <p class="col-md-8 fs-4">Sistem Informasi Data Mahasiswa siap digunakan.</p>
+        <div class="card bg-primary text-white col-md-4 mt-3 p-3">
+            <h5>Total Mahasiswa Terdaftar</h5>
+            <h2>{{ total_mhs }} Orang</h2>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register - Sistem Data Mahasiswa{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+                <h3 class="card-title text-center fw-bold mb-3 text-success">Daftar Akun</h3>
+                <p class="text-center text-muted small mb-4">Buat akun pengelola sistem baru</p>
+                
+                <form action="{{ url_for('main.register') }}" method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Buat username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Buat password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2 mt-2">Registrasi</button>
+                </form>
+                
+                <hr class="my-4">
+                <div class="text-center">
+                    <span class="small text-muted">Sudah memiliki akun? </span>
+                    <a href="{{ url_for('main.login') }}" class="small text-decoration-none fw-bold">Login di sini</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

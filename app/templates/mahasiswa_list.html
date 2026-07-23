@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Daftar Mahasiswa{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Data Mahasiswa</h2>
+        <p class="text-muted mb-0">Kelola informasi seluruh mahasiswa yang terdaftar</p>
+    </div>
+    <a href="{{ url_for('main.mahasiswa_create') }}" class="btn btn-primary">
+        + Tambah Mahasiswa
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-3" style="width: 50px;">No</th>
+                        <th>NIM</th>
+                        <th>Nama Lengkap</th>
+                        <th>Program Studi / Jurusan</th>
+                        <th>Angkatan</th>
+                        <th class="text-center" style="width: 160px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if mahasiswa_list %}
+                        {% for mhs in mahasiswa_list %}
+                        <tr>
+                            <td class="ps-3 fw-bold text-muted">{{ loop.index }}</td>
+                            <td><span class="badge bg-secondary">{{ mhs.nim }}</span></td>
+                            <td class="fw-semibold">{{ mhs.nama }}</td>
+                            <td>{{ mhs.jurusan }}</td>
+                            <td>{{ mhs.angkatan }}</td>
+                            <td class="text-center">
+                                <a href="{{ url_for('main.mahasiswa_update', id=mhs.id) }}" class="btn btn-warning btn-sm me-1">
+                                    Edit
+                                </a>
+                                <form action="{{ url_for('main.mahasiswa_delete', id=mhs.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data {{ mhs.nama }}?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                Belum ada data mahasiswa. Silakan klik tombol <strong>Tambah Mahasiswa</strong>.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
